@@ -981,13 +981,14 @@ class KehadiranPengajarController extends Controller
         $lembaga = Lembaga::findOrFail($id_lembaga);
         $bulanLaporan = null;
         $tahunLaporan = null;
-        $filterTanggal = date('Y-m-01');
+        $periodeDate = date('Y-m-01');
+        $lastDay = date('Y-m-t');
 
         if (!empty($id_kehadiran)) {
             $periode = KehadiranLembaga::find($id_kehadiran);
             if ($periode) {
                 $periodeDate = HitungPengajarService::getPeriodeDate($periode->bulan, $periode->tahun);
-                $filterTanggal = $periodeDate;
+                $lastDay = date('Y-m-t', strtotime($periodeDate));
                 $bulanLaporan = ucfirst($periode->bulan);
                 $tahunLaporan = $periode->tahun;
             }
@@ -1006,11 +1007,11 @@ class KehadiranPengajarController extends Controller
                 (pp.min_periode_potongan IS NULL OR pp.min_periode_potongan <= ?)
                 AND (pp.max_periode_potongan IS NULL OR pp.max_periode_potongan >= ?)
                 AND p.id_lembaga = ?
-                AND (p.tgl_selesai IS NULL OR p.tgl_selesai = '0000-00-00' OR p.tgl_selesai >= CURDATE())
+                AND (p.tgl_selesai IS NULL OR p.tgl_selesai = '0000-00-00' OR p.tgl_selesai >= ?)
             ORDER BY u.nama_lengkap ASC
         ";
 
-        $potonganList = DB::select($query, [$filterTanggal, $filterTanggal, $id_lembaga]);
+        $potonganList = DB::select($query, [$lastDay, $periodeDate, $id_lembaga, $periodeDate]);
 
         $pdfContent = PdfBarokahService::cetakPotonganPengajar($potonganList, $lembaga, $bulanLaporan, $tahunLaporan);
 
