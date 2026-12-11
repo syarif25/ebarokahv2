@@ -102,10 +102,11 @@ class UmanaController extends Controller
             // Update umana data using DB facade to avoid Eloquent primary key issues if NIK changes
             DB::table('umana')->where('nik', $id)->update($data);
 
-            // Sync to penempatan and pengajar if NIK is changed
+            // Sync to penempatan, pengajar, and satpam if NIK is changed
             if ($id !== $request->nik) {
                 DB::table('penempatan')->where('nik', $id)->update(['nik' => $request->nik]);
                 DB::table('pengajar')->where('nik', $id)->update(['nik' => $request->nik]);
+                DB::table('satpam')->where('nik', $id)->update(['nik' => $request->nik]);
             }
 
             DB::commit();
