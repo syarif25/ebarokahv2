@@ -252,7 +252,7 @@
 
         <!-- Modal Validasi Silang Tunjangan Ganda (Struktural & Pengajar) -->
         <div class="modal fade" id="modalCekValidasiUmana" tabindex="-1" aria-hidden="true">
-          <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+          <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable" style="max-width: 1200px;">
             <div class="modal-content" style="border-radius: 15px; border: none; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
               <div class="modal-header bg-primary text-white py-2 px-3">
                 <h5 class="modal-title font-weight-bold text-white mb-0" style="font-size: 1.05rem;">

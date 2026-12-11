@@ -252,6 +252,11 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/laporan/per-umana/rincian/{nik}', [App\Http\Controllers\LaporanPerUmanaController::class, 'rincian']);
         Route::get('/laporan/per-umana/breakdown', [App\Http\Controllers\LaporanPerUmanaController::class, 'breakdown']);
 
+        // Monitoring Tunjangan Umana'
+        Route::get('/laporan/monitoring-tunjangan', [App\Http\Controllers\MonitoringTunjanganController::class, 'index']);
+        Route::post('/laporan/monitoring-tunjangan/data', [App\Http\Controllers\MonitoringTunjanganController::class, 'data']);
+        Route::get('/laporan/monitoring-tunjangan/export-excel', [App\Http\Controllers\MonitoringTunjanganController::class, 'exportExcel']);
+
         // Laporan Waktu Pengajuan
         Route::get('/laporan/waktu-pengajuan', [App\Http\Controllers\LaporanWaktuPengajuanController::class, 'index']);
         Route::get('/Laporan_waktu', function() { return redirect('/laporan/waktu-pengajuan'); });

@@ -216,6 +216,9 @@
                     <li class="{{ Request::is('laporan/per-lembaga*') || Request::is('Laporan_lembaga*') ? 'mm-active' : '' }}">
                         <a href="{{ url('/laporan/per-lembaga') }}">Per Lembaga</a>
                     </li>
+                    <li class="{{ Request::is('laporan/monitoring-tunjangan*') ? 'mm-active' : '' }}">
+                        <a href="{{ url('/laporan/monitoring-tunjangan') }}">Monitoring Tunjangan</a>
+                    </li>
                     <li class="{{ Request::is('laporan/realisasi-bidang*') || Request::is('Laporan_realisasi_bidang*') ? 'mm-active' : '' }}">
                         <a href="{{ url('/laporan/realisasi-bidang') }}">Realisasi Struktural</a>
                     </li>
