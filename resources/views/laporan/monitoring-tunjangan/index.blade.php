@@ -409,11 +409,15 @@ $(document).ready(function() {
                     const tunjAnak = item.tunj_anak === 'Ya' ? '<span class="badge badge-success px-2 py-1"><i class="fa fa-check me-1"></i>Ya</span>' : '<span class="badge badge-secondary px-2 py-1">Tidak</span>';
                     const kehormatan = item.kehormatan === 'Ya' ? '<span class="badge badge-success px-2 py-1"><i class="fa fa-check me-1"></i>Ya</span>' : '<span class="badge badge-secondary px-2 py-1">Tidak</span>';
                     const gtyDty = item.gty_dty && item.gty_dty !== 'Tidak' ? `<span class="badge badge-info px-2 py-1">${item.gty_dty}</span>` : '<span class="badge badge-secondary px-2 py-1">Tidak</span>';
+                    const ikVal = item.jenis_pengajar || item.kategori || '-';
+                    const ikBadge = ikVal !== '-'
+                        ? `<span class="badge ${['DTY', 'GTY'].includes(ikVal) ? 'badge-primary' : 'badge-secondary'} px-2 py-1">${ikVal}</span>`
+                        : '-';
                     htmlPeng += `<tr>
                         <td class="text-center">${idx + 1}</td>
                         <td><strong>${item.nama_lengkap || nama}</strong></td>
                         <td>${item.nama_lembaga || '-'}</td>
-                        <td class="text-center"><span class="badge badge-primary px-2 py-1">${item.kategori || '-'}</span></td>
+                        <td class="text-center">${ikBadge}</td>
                         <td class="text-center">${item.status_sertifikasi || '-'}</td>
                         <td class="text-center">${gtyDty}</td>
                         <td class="text-center">${tunkel}</td>
