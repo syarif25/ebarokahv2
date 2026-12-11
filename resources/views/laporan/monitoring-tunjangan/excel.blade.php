@@ -31,6 +31,7 @@
                 <th>Lembaga</th>
                 <th>Jabatan / IK</th>
                 <th>Sertifikasi</th>
+                <th>Status Menikah</th>
                 <th>Tunkel</th>
                 <th>Tunj Anak</th>
                 <th>Tunj MP</th>
@@ -50,6 +51,7 @@
                     <td>{{ $row->nama_lembaga }}</td>
                     <td class="text-center">{{ $row->jabatan_ik }}</td>
                     <td class="text-center">{{ $row->status_sertifikasi ?: 'Belum' }}</td>
+                    <td class="text-center">{{ $row->status_nikah ?: '-' }}</td>
                     <td class="text-center">{{ $row->tunj_kel ?: 'Tidak' }}</td>
                     <td class="text-center">{{ $row->tunj_anak ?: 'Tidak' }}</td>
                     <td class="text-center">{{ $row->tunj_mp ?: '-' }}</td>

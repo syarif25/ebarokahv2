@@ -164,6 +164,7 @@
                                 <th>Kategori & Lembaga</th>
                                 <th class="text-center">Jabatan / IK</th>
                                 <th class="text-center">Sertifikasi</th>
+                                <th class="text-center">Status Menikah</th>
                                 <th class="text-center">Tunkel</th>
                                 <th class="text-center">Tunj Anak</th>
                                 <th class="text-center">Tunj MP</th>
@@ -314,6 +315,7 @@ $(document).ready(function() {
             },
             { data: 'jabatan_ik', className: 'text-center' },
             { data: 'sertifikasi', className: 'text-center' },
+            { data: 'status_nikah', className: 'text-center' },
             {
                 data: 'tunkel',
                 className: 'text-center',
